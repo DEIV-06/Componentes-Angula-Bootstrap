@@ -1,0 +1,129 @@
+<div class="container py-4">
+    <h1 class="display-5 fw-bold text-success mb-4">
+      <i class="bi bi-hand-index"></i> Botones
+    </h1>
+  
+    <!-- Teoría -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0"><i class="bi bi-book"></i> ¿Qué son los Botones?</h5>
+      </div>
+      <div class="card-body">
+        <p>Los <strong>botones</strong> son elementos interactivos fundamentales en cualquier interfaz.</p>
+        <p><strong>Se usan para:</strong></p>
+        <ul>
+          <li>Enviar formularios</li>
+          <li>Ejecutar acciones (guardar, eliminar, editar)</li>
+          <li>Navegar entre páginas</li>
+          <li>Confirmar o cancelar operaciones</li>
+        </ul>
+      </div>
+    </div>
+  
+    <!-- Estilos -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-palette"></i> Estilos de Botones</h5>
+      </div>
+      <div class="card-body">
+        
+        <h6 class="text-primary">Botones Sólidos</h6>
+        <div class="mb-4">
+          <button class="btn btn-primary me-2 mb-2">Primary</button>
+          <button class="btn btn-secondary me-2 mb-2">Secondary</button>
+          <button class="btn btn-success me-2 mb-2">Success</button>
+          <button class="btn btn-danger me-2 mb-2">Danger</button>
+          <button class="btn btn-warning me-2 mb-2">Warning</button>
+          <button class="btn btn-info me-2 mb-2">Info</button>
+          <button class="btn btn-dark mb-2">Dark</button>
+        </div>
+  
+        <h6 class="text-primary">Botones Outline</h6>
+        <div class="mb-4">
+          <button class="btn btn-outline-primary me-2 mb-2">Primary</button>
+          <button class="btn btn-outline-success me-2 mb-2">Success</button>
+          <button class="btn btn-outline-danger me-2 mb-2">Danger</button>
+          <button class="btn btn-outline-warning me-2 mb-2">Warning</button>
+        </div>
+  
+        <h6 class="text-primary">Tamaños</h6>
+        <div class="mb-4">
+          <button class="btn btn-primary btn-lg me-2 mb-2">Grande</button>
+          <button class="btn btn-primary me-2 mb-2">Normal</button>
+          <button class="btn btn-primary btn-sm mb-2">Pequeño</button>
+        </div>
+  
+        <h6 class="text-primary">Botones con Iconos</h6>
+        <div>
+          <button class="btn btn-primary me-2 mb-2">
+            <i class="bi bi-download"></i> Descargar
+          </button>
+          <button class="btn btn-success me-2 mb-2">
+            <i class="bi bi-check-circle"></i> Confirmar
+          </button>
+          <button class="btn btn-danger me-2 mb-2">
+            <i class="bi bi-trash"></i> Eliminar
+          </button>
+          <button class="btn btn-warning mb-2">
+            <i class="bi bi-pencil"></i> Editar
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Ejemplo Interactivo -->
+    <div class="card mb-4">
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="bi bi-joystick"></i> Ejemplo Interactivo: Contador</h5>
+      </div>
+      <div class="card-body text-center">
+        <div class="display-3 mb-4 fw-bold text-primary">
+          {{ contador }}
+        </div>
+        
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+          <button class="btn btn-success btn-lg" (click)="incrementar()">
+            <i class="bi bi-plus-circle"></i> Incrementar
+          </button>
+          <button class="btn btn-danger btn-lg" (click)="decrementar()" [disabled]="contador === 0">
+            <i class="bi bi-dash-circle"></i> Decrementar
+          </button>
+          <button class="btn btn-secondary btn-lg" (click)="resetear()" [disabled]="contador === 0">
+            <i class="bi bi-arrow-counterclockwise"></i> Resetear
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Estados -->
+    <div class="card">
+      <div class="card-header bg-warning">
+        <h5 class="mb-0"><i class="bi bi-toggles"></i> Estados de Botones</h5>
+      </div>
+      <div class="card-body">
+        
+        <h6 class="text-primary">Botón Deshabilitado</h6>
+        <button class="btn btn-primary mb-3" disabled>
+          <i class="bi bi-lock"></i> Botón Deshabilitado
+        </button>
+  
+        <h6 class="text-primary">Botón de Carga</h6>
+        <button class="btn btn-primary mb-3" (click)="simularCarga()" [disabled]="isLoading">
+          <span *ngIf="isLoading">
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Cargando...
+          </span>
+          <span *ngIf="!isLoading">
+            <i class="bi bi-cloud-upload"></i> Iniciar Proceso
+          </span>
+        </button>
+  
+        <h6 class="text-primary">Grupo de Botones</h6>
+        <div class="btn-group">
+          <button class="btn btn-outline-primary">Izquierda</button>
+          <button class="btn btn-outline-primary">Centro</button>
+          <button class="btn btn-outline-primary">Derecha</button>
+        </div>
+      </div>
+    </div>
+  </div>

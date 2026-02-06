@@ -1,0 +1,24 @@
+<div class="container py-5">
+    <!-- Encabezado -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold text-primary">
+        <i class="bi bi-bootstrap-fill"></i> 
+        Proyecto Bootstrap en Angular
+      </h1>
+      <p class="lead text-muted">
+        Ejemplos prácticos de componentes de Bootstrap implementados en Angular
+      </p>
+    </div>
+  
+    <!-- Cards de componentes -->
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let componente of componentes">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center">
+            <div class="mb-3">
+              <i class="bi {{componente.icono}} display-1 text-{{componente.color}}"></i>
+            </div>
+            <h3 class="card-title">{{componente.titulo}}</h3>
+            <p class="card-text text-muted">{{componente.descripcion}}</p>
+            <a [routerLink]="componente.ruta" class="btn btn-{{componente.color}} mt-3">
+              Ver ejemplo <i class="bi bi-arrow-right"></i>

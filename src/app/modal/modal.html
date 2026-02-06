@@ -1,0 +1,112 @@
+<div class="container py-4">
+    <h1 class="display-5 fw-bold text-primary mb-4">
+      <i class="bi bi-window"></i> Modal
+    </h1>
+  
+    <!-- Teoría -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-book"></i> ¿Qué es un Modal?</h5>
+      </div>
+      <div class="card-body">
+        <p>Un <strong>modal</strong> es una ventana emergente que se superpone sobre el contenido principal.</p>
+        <p><strong>Se usa para:</strong></p>
+        <ul>
+          <li>Mostrar información importante</li>
+          <li>Solicitar confirmación</li>
+          <li>Presentar formularios</li>
+        </ul>
+      </div>
+    </div>
+  
+    <!-- Ejemplos -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0"><i class="bi bi-code-square"></i> Ejemplos</h5>
+      </div>
+      <div class="card-body">
+        
+        <h5 class="text-primary">1. Modal Básico</h5>
+        <button class="btn btn-primary mb-3" (click)="openModal()">
+          <i class="bi bi-window"></i> Abrir Modal Básico
+        </button>
+  
+        <h5 class="text-primary">2. Modal Centrado</h5>
+        <button class="btn btn-info mb-3" (click)="openModalCentrado()">
+          <i class="bi bi-window-stack"></i> Abrir Modal Centrado
+        </button>
+  
+        <h5 class="text-primary">3. Modal Grande</h5>
+        <button class="btn btn-warning" (click)="openModalGrande()">
+          <i class="bi bi-window-fullscreen"></i> Abrir Modal Grande
+        </button>
+  
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Básico -->
+  <div class="modal" [class.show]="isModalOpen" [style.display]="isModalOpen ? 'block' : 'none'" *ngIf="isModalOpen">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="bi bi-info-circle text-primary"></i> Modal Básico
+          </h5>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body">
+          <p>Este es un modal básico funcionando con Angular y Bootstrap.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="closeModal()">Cerrar</button>
+          <button class="btn btn-primary" (click)="closeModal()">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade" [class.show]="isModalOpen" *ngIf="isModalOpen" (click)="closeModal()"></div>
+  
+  <!-- Modal Centrado -->
+  <div class="modal" [class.show]="isModalCentrado" [style.display]="isModalCentrado ? 'block' : 'none'" *ngIf="isModalCentrado">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-info text-white">
+          <h5 class="modal-title">
+            <i class="bi bi-star"></i> Modal Centrado
+          </h5>
+          <button type="button" class="btn-close btn-close-white" (click)="closeModalCentrado()"></button>
+        </div>
+        <div class="modal-body text-center">
+          <i class="bi bi-check-circle text-success" style="font-size: 4rem;"></i>
+          <h4 class="mt-3">Centrado Verticalmente</h4>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-info" (click)="closeModalCentrado()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade" [class.show]="isModalCentrado" *ngIf="isModalCentrado" (click)="closeModalCentrado()"></div>
+  
+  <!-- Modal Grande -->
+  <div class="modal" [class.show]="isModalGrande" [style.display]="isModalGrande ? 'block' : 'none'" *ngIf="isModalGrande">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title">
+            <i class="bi bi-layout-text-window-reverse"></i> Modal Grande
+          </h5>
+          <button type="button" class="btn-close" (click)="closeModalGrande()"></button>
+        </div>
+        <div class="modal-body">
+          <h5>Modal Grande</h5>
+          <p>Este modal tiene más espacio para contenido extenso.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-warning" (click)="closeModalGrande()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade" [class.show]="isModalGrande" *ngIf="isModalGrande" (click)="closeModalGrande()"></div>
